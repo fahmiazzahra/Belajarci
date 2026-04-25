@@ -3,47 +3,52 @@
 namespace App\Controllers;
 
 use App\Controllers\BaseController;
-use CodeIgniter\HTTP\ResponseInterface;
 
 class AuthController extends BaseController
 {
-   function __construct()
-{
-    helper('form');
-}
+    public function __construct()
+    {
+        helper('form');
+    }
 
-public function login()
-{
-    if ($this->request->getPost()) {
-        $username = $this->request->getVar('username');
-        $password = $this->request->getVar('password');
+    public function login()
+    {
+        if ($this->request->getPost()) {
 
-        $dataUser = ['username' => 'Fahmi FA', 'password' => '81dc9bdb52d04dc20036dbd8313ed055', 'role' => 'admin']; // passw 123
+            $username = $this->request->getVar('username');
+            $password = $this->request->getVar('password');
 
-        if ($username == $dataUser['username']) {
-            if (md5($password) == $dataUser['password']) {
+            // DATA USER
+            $dataUser = [
+                'username' => 'FahmiFA',
+                'password' => md5('123'),
+                'role'     => 'admin',
+                'email'    => '111202415831@mhs.dinus.ac.id'
+            ];
+
+            if ($username == $dataUser['username'] && md5($password) == $dataUser['password']) {
+
                 session()->set([
-                    'username' => $dataUser['username'],
-                    'role' => $dataUser['role'],
-                    'isLoggedIn' => TRUE
+                    'username'   => $dataUser['username'],
+                    'role'       => $dataUser['role'],
+                    'email'      => $dataUser['email'],
+                    'login_time' => date('Y-m-d H:i:s'),
+                    'isLoggedIn' => true
                 ]);
 
-                return redirect()->to(base_url('/'));
+                return redirect()->to('/');
             } else {
-                session()->setFlashdata('failed', 'Username & Password Salah');
+                session()->setFlashdata('failed', 'Username atau Password salah');
                 return redirect()->back();
             }
-        } else {
-            session()->setFlashdata('failed', 'Username Tidak Ditemukan');
-            return redirect()->back();
         }
-    } else {
+
         return view('v_login');
     }
-}
-public function logout()
-{
-    session()->destroy();
-    return redirect()->to('login');
-}
+
+    public function logout()
+    {
+        session()->destroy();
+        return redirect()->to('/login');
+    }
 }
