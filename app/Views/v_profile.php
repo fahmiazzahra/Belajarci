@@ -1,14 +1,12 @@
 <?= $this->extend('layout') ?>
 <?= $this->section('content') ?>
 
-<div class="pagetitle">
-  <h1>Profile</h1>
-</div>
-
 <section class="section">
 <div class="card">
 <div class="card-body">
-<h5 class="card-title">Profil Pengguna</h5>
+
+<!-- JUDUL BESAR -->
+<h3 class="mt-3 mb-4">Profil Pengguna</h3>
 
 <ul>
     <li><b>Username:</b> <?= session()->get('username') ?></li>
