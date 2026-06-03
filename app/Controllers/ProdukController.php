@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Controllers\BaseController;
 use App\Models\ProductModel;
+use Dompdf\Dompdf;
 
 class ProdukController extends BaseController
 {
@@ -87,27 +88,34 @@ class ProdukController extends BaseController
         return redirect()->to('/produk')->with('success', 'Data Berhasil Dihapus');
     }
 
-    public function download()
-    {
-        $data = $this->productModel->findAll();
+   public function download()
+{
+    // Ambil data produk dari database
+    $products = $this->productModel->findAll();
 
-        header('Content-Type: text/csv');
-        header('Content-Disposition: attachment; filename="data_produk.csv"');
+    // Render view menjadi HTML
+    $html = view('produk/download_pdf', [
+        'products' => $products
+    ]);
 
-        $file = fopen('php://output', 'w');
+    // Nama file PDF
+    $filename = date('Y-m-d-H-i-s') . '-produk.pdf';
 
-        fputcsv($file, ['ID', 'Nama', 'Harga', 'Jumlah']);
+    // Inisialisasi Dompdf
+    $dompdf = new Dompdf();
 
-        foreach ($data as $row) {
-            fputcsv($file, [
-                $row['id'],
-                $row['nama'],
-                $row['harga'],
-                $row['jumlah']
-            ]);
-        }
+    // Load HTML ke Dompdf
+    $dompdf->loadHtml($html);
 
-        fclose($file);
-        exit;
-    }
+    // Setting ukuran kertas dan orientasi
+    $dompdf->setPaper('A4', 'portrait');
+
+    // Generate PDF
+    $dompdf->render();
+
+    // Download / tampilkan PDF
+    $dompdf->stream($filename, [
+        'Attachment' => true
+    ]);
+}
 }
