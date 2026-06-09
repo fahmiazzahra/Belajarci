@@ -1,18 +1,6 @@
 <?= $this->extend('layout') ?>
 <?= $this->section('content') ?>
 
-<section class="section">
-  <div class="row">
-    <div class="col-lg-12">
-
-      <div class="card">
-        <div class="card-body">
-
-          <!-- 🔥 PROFILE (BIRU + BOLD + FONT BENAR) -->
-          <h5 class="card-title" style="color:#012970; font-weight:600;">
-            Profile
-          </h5>
-
           <!-- 🔥 PROFIL PENGGUNA (LEBIH BESAR, TIDAK BOLD) -->
          <h3 style="
   font-weight:400;
@@ -30,12 +18,5 @@
             <li><b>Waktu Login:</b> <?= session()->get('login_time') ?></li>
             <li><b>Status Login:</b> Sudah Login</li>
           </ul>
-
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
 
 <?= $this->endSection() ?>
