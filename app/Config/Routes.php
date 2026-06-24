@@ -43,3 +43,5 @@ $routes->get('ajax/costs','TransaksiController::costs', ['filter' => 'auth']);
 
 $routes->resource('api/products', ['controller' => 'Api\ProdukController']);
 $routes->get('api/transactions', 'Api\TransaksiController::index');
+
+$routes->get('transaksi-test', 'TransactionController::index');

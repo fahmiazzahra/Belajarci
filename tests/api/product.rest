@@ -19,7 +19,7 @@ Content-Type: application/json
 }
 
 ### update all field
-PUT http://localhost:8080/api/products/13
+PUT http://localhost:8080/api/products/5
 Authorization: Bearer my-secret-token
 Content-Type: application/json
 
@@ -30,7 +30,7 @@ Content-Type: application/json
 }
 
 ### update some field
-PATCH http://localhost:8080/api/products/13
+PATCH http://localhost:8080/api/products/5
 Authorization: Bearer my-secret-token
 Content-Type: application/json
 
@@ -39,5 +39,5 @@ Content-Type: application/json
 }
 
 ### delete
-DELETE http://localhost:8080/api/products/13
+DELETE http://localhost:8080/api/products/5
 Authorization: Bearer my-secret-token

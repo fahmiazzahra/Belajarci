@@ -1,4 +1,4 @@
- <?= $this->extend('layout') ?>
+<?= $this->extend('layout') ?>
 <?= $this->section('content') ?>
 <?php
 if (session()->getFlashData('success')) {
@@ -23,7 +23,7 @@ if (session()->getFlashData('success')) {
                 <div class="card">
                     <div class="card-body">
                         <img src="<?= base_url() . "img/" . $item['foto'] ?>" alt="..." width="50%">
-                        <h5 class="card-title"><?php echo number_to_currency($item['harga'], 'IDR') ?></h5>
+                        <h5 class="card-title"><?= $item['nama'] ?> <?= number_format($item['harga'], 0, ',', '.') ?></h5>
                         <button type="submit" class="btn btn-info rounded-pill">Beli</button>
                     </div>
                 </div>
@@ -31,6 +31,4 @@ if (session()->getFlashData('success')) {
             </div> 
     <?php endforeach ?> 
 </div>
-              <!-- End Table with stripped rows -->
-
-<?= $this->endSection() ?>
+              <?= $this->endSection() ?>
